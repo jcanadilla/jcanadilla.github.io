@@ -34,7 +34,10 @@ Como NUBO, está hecho con **Godot 4.7** y GDScript, en vertical y para Android.
 <div class="game-download mw-lanzamiento">
 	<img class="mw-lanzamiento__mascota" src="{{ mw }}mango-ovillo.webp" alt="" width="180" height="224" loading="lazy">
 	<span class="eyebrow">// Android</span>
-	<h2>Próximamente en Google Play</h2>
+	<h2>Mewline ya está en Google Play</h2>
+	<div class="game-download__actions">
+		<a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.javiercanadilla.mewline" target="_blank" rel="noopener noreferrer">Descargar en Google Play</a>
+	</div>
 	<p class="game-download__note">Gratis · Sin anuncios forzados · Sin conexión · Español e inglés</p>
 </div>
 
@@ -320,8 +323,8 @@ Treinta segundos para verlo en movimiento. Lo graba el propio juego: el Movie Ma
 </div>
 
 <div class="game-download nubo-cierre">
-	<span class="eyebrow">// Muy pronto</span>
+	<span class="eyebrow">// Disponible en Android</span>
 	<h2>Mango ya tiene el ovillo preparado</h2>
-	<p>Mewline llegará muy pronto a Google Play.</p>
+	<p>Ya puedes <a href="https://play.google.com/store/apps/details?id=com.javiercanadilla.mewline" target="_blank" rel="noopener noreferrer">descargar Mewline en Google Play</a>.</p>
 	<p class="game-download__note">¿Dudas sobre tus datos, los anuncios o las compras? Están explicadas en la <a href="{{ '/privacidad/' | relative_url }}">política de privacidad</a>.</p>
 </div>
