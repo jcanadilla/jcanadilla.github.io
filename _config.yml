@@ -86,3 +86,8 @@ defaults:
     values:
       thumbnail: noimage.png
 
+  # Pipo (realidad aumentada) no debe aparecer en buscadores ni en el sitemap.
+  - scope:
+      path: "pipo"
+    values:
+      sitemap: false

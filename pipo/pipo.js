@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Pipo: una mascota virtual en realidad aumentada (WebXR) que reconoce
+// Pipo, el osito de los cuentos: mascota en realidad aumentada (WebXR) que reconoce
 // el suelo, los muebles y las paredes y se mueve por ellos.
 
 const $ = (id) => document.getElementById(id);
@@ -54,7 +54,7 @@ function chirp(f0, f1, dur, type = 'sine', vol = 0.15, delay = 0) {
   o.stop(t + dur + 0.05);
 }
 const sfx = {
-  bark() { chirp(520, 300, 0.12, 'square', 0.06); chirp(560, 320, 0.12, 'square', 0.06, 0.18); },
+  hum() { chirp(330, 440, 0.15, 'sine', 0.14); chirp(440, 330, 0.2, 'sine', 0.12, 0.17); },
   happy() { chirp(600, 1200, 0.15, 'sine', 0.15); chirp(800, 1500, 0.15, 'sine', 0.12, 0.12); },
   eat() { for (let i = 0; i < 4; i++) chirp(220, 150, 0.06, 'triangle', 0.12, i * 0.16); },
   pop() { chirp(300, 900, 0.1, 'sine', 0.15); },
@@ -244,8 +244,9 @@ class SurfaceMap {
 
 // --------------------------------------------------------------- modelo ---
 function buildPipoModel() {
-  const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-  const fur = mat(0xf2c27d), light = mat(0xfff1d6), dark = mat(0x9a6438), black = mat(0x1b1b1b), pink = mat(0xff9aa8);
+  // Pipo, el osito de peluche: de pie sobre dos patas, con bufanda roja.
+  const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const fur = mat(0xb5793f), light = mat(0xf1d9b0), black = mat(0x1b1b1b, 0.4), pink = mat(0xff9aa8), scarf = mat(0xd83a3a, 0.7);
   const shine = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const sphere = (r, m, s = [1, 1, 1], p = [0, 0, 0]) => {
     const me = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), m);
@@ -253,57 +254,72 @@ function buildPipoModel() {
     me.position.set(...p);
     return me;
   };
+  const capsule = (r, l, m, y) => {
+    const me = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 14), m);
+    me.position.y = y;
+    return me;
+  };
 
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
-  body.add(sphere(0.42, fur, [1, 0.85, 1.15], [0, 0.48, 0]));
-  body.add(sphere(0.3, light, [0.9, 0.75, 0.9], [0, 0.4, 0.2]));
-  body.add(sphere(0.2, dark, [1, 0.45, 1], [0.14, 0.78, -0.12]));
+  body.add(sphere(0.34, fur, [1, 1.1, 0.9], [0, 0.55, 0]));
+  body.add(sphere(0.24, light, [0.9, 1, 0.5], [0, 0.52, 0.16]));
+  const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.065, 12, 32).rotateX(Math.PI / 2), scarf);
+  scarfRing.position.y = 0.78;
+  body.add(scarfRing);
+  const scarfEnd = capsule(0.045, 0.14, scarf, 0);
+  scarfEnd.position.set(0.12, 0.64, 0.25);
+  scarfEnd.rotation.z = 0.25;
+  body.add(scarfEnd);
 
   const head = new THREE.Group();
-  head.position.set(0, 0.92, 0.32);
+  head.position.set(0, 1.07, 0.04);
   body.add(head);
-  head.add(sphere(0.36, fur));
-  head.add(sphere(0.17, light, [1.1, 0.8, 0.9], [0, -0.08, 0.3]));
-  head.add(sphere(0.06, black, [1.2, 0.9, 1], [0, -0.03, 0.45]));
-  head.add(sphere(0.12, dark, [1, 0.6, 0.5], [-0.14, 0.14, 0.26]));
+  head.add(sphere(0.34, fur));
+  head.add(sphere(0.15, light, [1.15, 0.85, 0.8], [0, -0.09, 0.28]));
+  head.add(sphere(0.055, black, [1.4, 1, 1], [0, -0.04, 0.4]));
   const eyes = [];
   for (const sx of [-1, 1]) {
     const eye = new THREE.Group();
-    eye.position.set(0.14 * sx, 0.06, 0.3);
-    eye.add(sphere(0.065, black));
-    eye.add(sphere(0.022, shine, [1, 1, 1], [0.02, 0.025, 0.055]));
+    eye.position.set(0.13 * sx, 0.05, 0.29);
+    eye.add(sphere(0.055, black));
+    eye.add(sphere(0.018, shine, [1, 1, 1], [0.017, 0.02, 0.047]));
     head.add(eye);
     eyes.push(eye);
-    head.add(sphere(0.06, pink, [1, 0.6, 0.4], [0.24 * sx, -0.07, 0.22]));
+    head.add(sphere(0.055, pink, [1, 0.6, 0.4], [0.22 * sx, -0.08, 0.23]));
   }
   const ears = [];
   for (const sx of [-1, 1]) {
     const ear = new THREE.Group();
-    ear.position.set(0.26 * sx, 0.2, -0.02);
-    ear.rotation.z = 0.5 * sx;
-    ear.add(sphere(0.17, dark, [0.55, 1.1, 0.35], [0, -0.15, 0]));
+    ear.position.set(0.24 * sx, 0.24, -0.02);
+    ear.rotation.z = 0.3 * sx;
+    ear.add(sphere(0.12, fur, [1, 1, 0.5]));
+    ear.add(sphere(0.075, light, [1, 1, 0.4], [0, 0, 0.035]));
     head.add(ear);
     ears.push(ear);
   }
+  // legs[0..1] = piernas, legs[2..3] = brazos
   const legs = [];
-  const legGeo = new THREE.CapsuleGeometry(0.09, 0.12, 6, 12);
-  for (const [x, z] of [[-0.22, 0.25], [0.22, 0.25], [-0.22, -0.25], [0.22, -0.25]]) {
+  for (const sx of [-1, 1]) {
     const leg = new THREE.Group();
-    leg.position.set(x, 0.28, z);
-    const m = new THREE.Mesh(legGeo, fur);
-    m.position.y = -0.14;
-    leg.add(m);
+    leg.position.set(0.17 * sx, 0.26, 0);
+    leg.add(capsule(0.11, 0.1, fur, -0.12));
+    leg.add(sphere(0.075, light, [1, 1, 0.4], [0, -0.17, 0.1]));
     root.add(leg);
     legs.push(leg);
   }
+  for (const sx of [-1, 1]) {
+    const arm = new THREE.Group();
+    arm.position.set(0.3 * sx, 0.76, 0.02);
+    arm.rotation.z = 0.35 * sx;
+    arm.add(capsule(0.085, 0.18, fur, -0.15));
+    body.add(arm);
+    legs.push(arm);
+  }
   const tail = new THREE.Group();
-  tail.position.set(0, 0.62, -0.42);
-  tail.rotation.x = -0.6;
-  const tm = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.18, 6, 12), dark);
-  tm.position.y = 0.12;
-  tail.add(tm);
+  tail.position.set(0, 0.36, -0.28);
+  tail.add(sphere(0.08, fur, [1, 1, 1], [0, 0, -0.03]));
   body.add(tail);
   return { root, body, head, eyes, ears, legs, tail };
 }
@@ -336,15 +352,16 @@ function makeItem(type) {
     g.add(m);
     g.userData.spin = m;
   } else {
-    const mat = new THREE.MeshStandardMaterial({ color: 0xf6ead2, roughness: 0.7 });
-    const bar = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.06, 4, 8).rotateZ(Math.PI / 2), mat);
-    bar.position.y = 0.015;
-    g.add(bar);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const k = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 8), mat);
-      k.position.set(0.042 * sx, 0.015, 0.011 * sz);
-      g.add(k);
-    }
+    // Tarro de miel
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0xe6a325, roughness: 0.25 }));
+    jar.position.y = 0.025;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 8, 24).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xc98a1a, roughness: 0.4 }));
+    rim.position.y = 0.05;
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.012, 24), new THREE.MeshStandardMaterial({ color: 0xd94b3d, roughness: 0.8 }));
+    lid.position.y = 0.058;
+    const drip = new THREE.Mesh(new THREE.CapsuleGeometry(0.007, 0.015, 4, 8), new THREE.MeshStandardMaterial({ color: 0xf0b030, roughness: 0.2 }));
+    drip.position.set(0.03, 0.04, 0.01);
+    g.add(jar, rim, lid, drip);
     g.rotation.y = rand(0, Math.PI);
   }
   return g;
@@ -466,7 +483,7 @@ class Pipo {
       this.lookTarget = userPos.clone();
       this.wag = 3;
       this.setState('look', rand(2, 3.5));
-      if (Math.random() < 0.5) { this.say(pick(['¿Jugamos? 🎾', '¡Hola! 💛', '¿Tienes premios? 🦴'])); sfx.bark(); }
+      if (Math.random() < 0.5) { this.say(pick(['¿Jugamos? 🎾', '¡Hola! 💛', '¿Tienes miel? 🍯'])); sfx.hum(); }
       return;
     }
     const onFurniture = !this.map.isFloor(this.pos.y);
@@ -558,14 +575,14 @@ class Pipo {
     const spot = new THREE.Vector3(userPos.x, this.pos.y, userPos.z).addScaledVector(dir, -0.45);
     const near = this.map.nearestH(spot, this.pos.y, 0.6);
     const goal = near ? near.pos.clone() : spot;
-    sfx.bark();
-    this.say('¡Voy! 🐕');
+    sfx.hum();
+    this.say('¡Voy! 🧸');
     this.runPlan([{ type: 'walk', to: goal, speed: 0.45 }], () => {
       this.lookTarget = camera.position.clone();
       this.wag = 4;
       this.setState('look', 3);
-      this.say('¡Guau! 🐶');
-      sfx.bark();
+      this.say('¡Aquí estoy! 🧸');
+      sfx.hum();
     });
   }
   goForItem(item) {
@@ -587,7 +604,7 @@ class Pipo {
     }
     this.itemTask = item;
     if (this.state === 'sleep') this.say('¿Eh? 👀');
-    else this.say(item.type === 'ball' ? '¡Pelota! 🎾' : '¡Un premio! 😋');
+    else this.say(item.type === 'ball' ? '¡Pelota! 🎾' : '¡Miel! 🍯');
     this.runPlan(steps, () => this.reachItem(item));
   }
   reachItem(item) {
@@ -665,18 +682,18 @@ class Pipo {
         break;
       }
       case 'sniff':
-        bodyLow = 0.04;
+        bodyLow = 0.01;
         this.headPitch += (0.45 + Math.sin(this.t * 20) * 0.08 - this.headPitch) * Math.min(1, dt * 10);
         this.timer -= dt;
         if (this.timer <= 0) { this.lookTarget = null; this.setState('idle', rand(1, 2)); }
         break;
       case 'eat':
-        bodyLow = 0.05;
+        bodyLow = 0.01;
         this.timer -= dt;
         if (this.itemTask && this.timer < 0.8 && this.itemTask.alive) {
           this.itemTask.remove();
           burst('💛', this.pos.clone().add(new THREE.Vector3(0, 0.25, 0)), 3);
-          this.say('¡Ñam! 😋');
+          this.say('¡Qué rica la miel! 😋');
           this.happiness = Math.min(1, this.happiness + 0.1);
         }
         if (this.timer <= 0) { this.itemTask = null; this.lookTarget = null; this.setState('idle', 1.5); sfx.happy(); }
@@ -688,7 +705,7 @@ class Pipo {
         if (this.timer <= 0) { this.wag = 1; this.lookTarget = null; this.setState('idle', rand(1, 2)); }
         break;
       case 'sleep':
-        bodyLow = 0.06;
+        bodyLow = 0.025;
         this.wag = 0.1;
         this.timer -= dt;
         if (this.timer <= 0) { this.timer = 2.2; burst('💤', this.pos.clone().add(new THREE.Vector3(0.05, 0.22, 0)), 1); }
@@ -721,17 +738,24 @@ class Pipo {
 
     // Patas, cuerpo, cola, orejas y ojos
     m.legs.forEach((leg, i) => {
-      if (this.state === 'sleep') { leg.rotation.x = i < 2 ? -1.2 : 1.2; return; }
-      const s = (i === 0 || i === 3) ? 1 : -1;
-      leg.rotation.x = this.state === 'jump' ? (i < 2 ? -0.7 : 0.7) : legSwing * s;
+      const arm = i >= 2;
+      let rx;
+      if (this.state === 'sleep') rx = arm ? -0.3 : -1.4;
+      else if (this.state === 'jump') rx = arm ? -2.6 : 0.3;
+      else if (this.state === 'happy') rx = arm ? -2.3 + Math.sin(this.t * 12 + i) * 0.3 : 0;
+      else if (this.state === 'eat' && arm) rx = -1.2 + Math.sin(this.t * 10) * 0.2;
+      else rx = legSwing * ((i === 0 || i === 3) ? 1 : -1) * (arm ? 0.8 : 1);
+      leg.rotation.x = rx;
+      if (!arm) leg.position.y = (this.state === 'sleep' ? 0.14 : 0.26) + bob / SIZE;
     });
+    m.body.rotation.z = this.state === 'walk' ? Math.sin(this.walkPhase) * 0.06 : 0;
     m.body.position.y = bob / SIZE - bodyLow / SIZE;
     m.body.scale.set(1 / Math.sqrt(squash), squash, 1 / Math.sqrt(squash));
     this.wag += (1 - this.wag) * dt * 0.5;
-    m.tail.rotation.z = Math.sin(this.t * (6 + this.wag * 4)) * 0.25 * this.wag;
+    m.tail.rotation.y = Math.sin(this.t * (6 + this.wag * 4)) * 0.4 * this.wag;
     m.ears.forEach((e, i) => {
       const sx = i === 0 ? -1 : 1;
-      e.rotation.z = (0.5 + (this.state === 'walk' ? Math.sin(this.walkPhase) * 0.15 : 0) + (this.state === 'jump' ? 0.5 : 0)) * sx;
+      e.rotation.z = (0.3 + (this.state === 'walk' ? Math.sin(this.walkPhase) * 0.08 : 0) + (this.state === 'happy' ? Math.sin(this.t * 14) * 0.15 : 0)) * sx;
     });
     this.blink -= dt;
     let eyeY = 1;
@@ -739,7 +763,7 @@ class Pipo {
     else if (this.state === 'happy' || this.state === 'eat') eyeY = 0.35;
     else if (this.blink < 0.12) eyeY = 0.15;
     if (this.blink < 0) this.blink = rand(2, 5);
-    m.eyes.forEach((e) => { e.scale.y += (eyeY - e.scale.y) * Math.min(1, dt * 20); });
+    m.eyes.forEach((e) => { e.scale.y += (eyeY - e.scale.y) * Math.min(1, dt * 20); e.children[1].visible = e.scale.y > 0.5; });
 
     if (this.state !== 'jump') this.shadowY = this.pos.y;
     const h = Math.max(0, this.pos.y - this.shadowY);
@@ -748,7 +772,7 @@ class Pipo {
     this.shadow.scale.setScalar(Math.max(0.4, 1 - h * 2));
 
     this.happiness = Math.max(0, this.happiness - dt * 0.002);
-    this.bubble.update(dt, this.pos.clone().add(new THREE.Vector3(0, SIZE * 1.6, 0)));
+    this.bubble.update(dt, this.pos.clone().add(new THREE.Vector3(0, SIZE * 1.85, 0)));
   }
   turnTo(yaw, k) {
     this.root.rotation.y += angleDiff(yaw, this.root.rotation.y) * Math.min(1, k);
@@ -761,7 +785,7 @@ function angleDiff(a, b) {
   return d;
 }
 
-// ------------------------------------------------- premio / pelota ---
+// ---------------------------------------------- miel / pelota ---
 class Item {
   constructor(type, pos, map) {
     this.type = type;
@@ -868,7 +892,7 @@ function updateHud() {
   } else if (pipo.state === 'sleep') {
     hint = 'Pipo está dormido. Tócalo para despertarlo';
   } else {
-    hint = 'Toca una superficie para dejar un premio o la pelota · Toca a Pipo para acariciarlo';
+    hint = 'Toca una superficie para dejar miel o la pelota · Toca a Pipo para hacerle mimos';
   }
   $('hint').textContent = hint;
 }
