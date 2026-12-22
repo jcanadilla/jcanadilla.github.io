@@ -27,7 +27,7 @@ Como NUBO, está hecho con **Godot 4.7** y GDScript, en vertical y para Android.
 <ul class="cifras">
 	<li><span class="cifra__valor">300</span><span class="cifra__etiqueta">niveles en 10 habitaciones</span></li>
 	<li><span class="cifra__valor">9</span><span class="cifra__etiqueta">objetos de la casa</span></li>
-	<li><span class="cifra__valor">10</span><span class="cifra__etiqueta">gatas para elegir</span></li>
+	<li><span class="cifra__valor">11</span><span class="cifra__etiqueta">gatas para elegir</span></li>
 	<li><span class="cifra__valor">300/300</span><span class="cifra__etiqueta">soluciones únicas comprobadas</span></li>
 </ul>
 
@@ -299,7 +299,7 @@ La dificultad sube durante la semana, como en el crucigrama del New York Times:
 
 El domingo es un 8×8 con ocho muebles. Alrededor del reto hay una racha, un calendario del mes para recuperar los días que se te pasaron y un regalo por cada semana y cada mes completos. Los tiempos van a una clasificación de Play Juegos, que se encarga de apartar los sospechosos, y el resultado se comparte con una imagen que enseña el tablero **sin la solución**, para no destripárselo a nadie.
 
-## Diez gatas y seis lanas
+## Once gatas y seis colores de lana
 
 Mango es la protagonista, pero no está sola. La siamesa se gana al terminar el salón y el resto esperan en la tienda. La gata elegida sale en el tablero, en la celebración y en la imagen que compartes.
 
@@ -314,6 +314,7 @@ Mango es la protagonista, pero no está sola. La siamesa se gana al terminar el 
 	<li><img src="{{ mw }}gatas/tortie.webp" alt="" width="220" height="220" loading="lazy"><span>Carey</span></li>
 	<li><img src="{{ mw }}gatas/cream.webp" alt="" width="220" height="220" loading="lazy"><span>Crema</span></li>
 	<li><img src="{{ mw }}gatas/silver.webp" alt="" width="220" height="220" loading="lazy"><span>Plateada</span></li>
+	<li><img src="{{ mw }}gatas/xmas.webp" alt="" width="220" height="220" loading="lazy"><span>Navideña</span></li>
 </ul>
 
 Las lanas cambian el color del hilo, de las baldosas que recorre y de los números que pisa. Las estrellas regalan las primeras:
