@@ -3,7 +3,7 @@ inicio: "2026-10-25"  # año-mes de inicio (con día, para quedar por delante de
 tarjeta: tarjetas/mewline.jpg  # imagen 2:1 de las tarjetas del listado y la portada
 layout: project
 title: Mewline
-description: Mewline es un puzle de lógica tranquilo para Android hecho con Godot. Una gata desenrolla un ovillo que tiene que cubrir todas las baldosas pasando por los números en orden, y un backtracking demuestra que cada uno de sus 180 niveles tiene una sola solución. Incluye una demo jugable.
+description: Mewline es un puzle de lógica tranquilo para Android hecho con Godot. Una gata desenrolla un ovillo que tiene que cubrir todas las baldosas pasando por los números en orden, y un backtracking demuestra que cada uno de sus 300 niveles tiene una sola solución. Incluye una demo jugable.
 technologies: [Godot 4.7, GDScript, Backtracking, Android, AdMob, Google Play Billing, Play Juegos]
 thumbnail: mewline/portada.jpg
 image: mewline/portada.jpg
@@ -25,10 +25,10 @@ La gracia está en que cada tablero tiene **una única solución, y se llega a e
 Como NUBO, está hecho con **Godot 4.7** y GDScript, en vertical y para Android. Más abajo puedes jugar uno de sus niveles sin salir de esta página.
 
 <ul class="cifras">
-	<li><span class="cifra__valor">180</span><span class="cifra__etiqueta">niveles en 6 habitaciones</span></li>
-	<li><span class="cifra__valor">5</span><span class="cifra__etiqueta">objetos de la casa</span></li>
+	<li><span class="cifra__valor">300</span><span class="cifra__etiqueta">niveles en 10 habitaciones</span></li>
+	<li><span class="cifra__valor">9</span><span class="cifra__etiqueta">objetos de la casa</span></li>
 	<li><span class="cifra__valor">10</span><span class="cifra__etiqueta">gatas para elegir</span></li>
-	<li><span class="cifra__valor">180/180</span><span class="cifra__etiqueta">soluciones únicas comprobadas</span></li>
+	<li><span class="cifra__valor">300/300</span><span class="cifra__etiqueta">soluciones únicas comprobadas</span></li>
 </ul>
 
 <div class="game-download mw-lanzamiento">
@@ -73,7 +73,7 @@ Cada nivel da hasta tres estrellas: una por completarlo, dos si es sin pistas y 
 	</div>
 </div>
 
-## Seis habitaciones, un objeto nuevo en cada una
+## Diez habitaciones, un objeto nuevo en cada una
 
 La campaña es la casa de Mango, habitación por habitación. Cada una es un mundo de 30 niveles con su decorado y **un objeto nuevo que cambia la regla**. Llega con dos o tres niveles muy fáciles para presentarlo y después se mezcla con todo lo anterior.
 
@@ -128,6 +128,38 @@ Dentro de cada habitación la dificultad sube en dientes de sierra: cuatro nivel
 			<p>Baldosas oscuras: esconden lo que hay debajo hasta que el hilo pasa al lado.</p>
 		</div>
 	</li>
+	<li class="nubo-region">
+		<img src="{{ mw }}habitaciones/habitacion-07.jpg" alt="La biblioteca: Mango dormida sobre el ovillo junto a una estantería entreabierta que esconde un pasadizo" width="560" height="560" loading="lazy">
+		<div class="nubo-region__texto">
+			<span class="nubo-region__num">Habitación 7 <em>6×6 → 9×9</em></span>
+			<h3>La biblioteca</h3>
+			<p>Pasadizos: el hilo entra por una estantería y sale por su pareja, en otra parte del tablero.</p>
+		</div>
+	</li>
+	<li class="nubo-region">
+		<img src="{{ mw }}habitaciones/habitacion-08.jpg" alt="El invernadero: Mango dormida sobre el ovillo entre macetas y regaderas, bajo una cristalera" width="560" height="560" loading="lazy">
+		<div class="nubo-region__texto">
+			<span class="nubo-region__num">Habitación 8 <em>6×6 → 9×9</em></span>
+			<h3>El invernadero</h3>
+			<p>Macetas: ocupan baldosas que no se pisan, y hay que rodearlas.</p>
+		</div>
+	</li>
+	<li class="nubo-region">
+		<img src="{{ mw }}habitaciones/habitacion-09.jpg" alt="La terraza: Mango dormida sobre el ovillo entre lavandas, con la ciudad al atardecer" width="560" height="560" loading="lazy">
+		<div class="nubo-region__texto">
+			<span class="nubo-region__num">Habitación 9 <em>6×6 → 9×9</em></span>
+			<h3>La terraza</h3>
+			<p>Veletas: el hilo sale siempre hacia donde apunta la flecha.</p>
+		</div>
+	</li>
+	<li class="nubo-region">
+		<img src="{{ mw }}habitaciones/habitacion-10.jpg" alt="El garaje: Mango dormida sobre el ovillo dentro de una caja de cartón" width="560" height="560" loading="lazy">
+		<div class="nubo-region__texto">
+			<span class="nubo-region__num">Habitación 10 <em>6×6 → 9×9</em></span>
+			<h3>El garaje</h3>
+			<p>Cajas de cartón: el hilo las cruza dos veces, una por dentro y otra por encima.</p>
+		</div>
+	</li>
 </ul>
 
 Además de la campaña, hay un **reto diario** igual para todo el mundo y un **modo libre** con tableros infinitos de 5×5 a 9×9 que mezclan los objetos que ya conoces.
@@ -178,7 +210,7 @@ Aquí lo tienes, con las reglas, los mensajes y el arte del juego:
 
 ## Un solucionador que demuestra que solo hay un camino
 
-Como en Shadow Maze y en NUBO, lo que más he disfrutado no se ve. El problema de un puzle como este es muy concreto: **¿cómo sabes que cada tablero tiene una sola solución?** Si tuviera dos, el jugador podría llegar a la «otra» y el juego no la aceptaría, o habría que adivinar en algún punto. Con 180 niveles, un reto al día y un modo libre infinito, a ojo es imposible.
+Como en Shadow Maze y en NUBO, lo que más he disfrutado no se ve. El problema de un puzle como este es muy concreto: **¿cómo sabes que cada tablero tiene una sola solución?** Si tuviera dos, el jugador podría llegar a la «otra» y el juego no la aceptaría, o habría que adivinar en algún punto. Con 300 niveles, un reto al día y un modo libre infinito, a ojo es imposible.
 
 Mewline empezó como un prototipo en una sola página web, con su generador y su solucionador. Lo primero que hice al pasar a Godot fue portarlos a GDScript, y las pruebas comprueban que con la misma semilla salen exactamente los mismos tableros. La demo de arriba es el viaje de vuelta: el mismo solucionador, otra vez en JavaScript.
 
@@ -243,9 +275,9 @@ En el jardín hay dos ovillos que no se pueden cruzar y que entre los dos cubren
 
 ### La dificultad, en números
 
-El mismo solucionador sirve para medir. La dificultad de un tablero suma su tamaño, la distancia media y máxima entre números, cada objeto de la casa y, sobre todo, **cuántos nodos necesita el solucionador para demostrar que la solución es única**, empezando por el 1 y también por el final. Va de unos 8 puntos en un 4×4 lleno de números a unos 90 en el jefe del desván.
+El mismo solucionador sirve para medir. La dificultad de un tablero suma su tamaño, la distancia media y máxima entre números, cada objeto de la casa y, sobre todo, **cuántos nodos necesita el solucionador para demostrar que la solución es única**, empezando por el 1 y también por el final. Va de unos 8 puntos en un 4×4 lleno de números a unos 95 en el jefe del garaje.
 
-Con esa nota se monta la campaña: los niveles se generan por lotes en el ordenador y, para cada hueco de la curva, se elige el tablero que más se acerca a la dificultad buscada. Una prueba comprueba que los 180 tienen solución única, que la curva hace sus dientes de sierra y que el jefe es siempre el más difícil de su habitación.
+Con esa nota se monta la campaña: los niveles se generan por lotes en el ordenador y, para cada hueco de la curva, se elige el tablero que más se acerca a la dificultad buscada. Una prueba comprueba que los 300 tienen solución única, que la curva hace sus dientes de sierra y que el jefe es siempre el más difícil de su habitación.
 
 El tiempo de la tercera estrella sale del mismo número. En partidas cronometradas de los primeros niveles, el tiempo crece de forma **exponencial** con la dificultad: unos 4 segundos en dificultad 10, 10 en 25 y 25 en 42. El objetivo es ese tiempo con un margen de 1,5, y nunca menos de 8 segundos. Por eso el nivel 44, con 29,9 puntos, pide 19.
 
